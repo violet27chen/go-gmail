@@ -58,26 +58,37 @@ export default function App() {
         return;
       }
       const r = await api.getSms(token, apiCode, phone);
-      if (r.code === 1 || r.code === 200 || r.data?.length > 0) {
-        const list = Array.isArray(r.data) ? r.data : (r.sms ? [r] : []);
-        if (list.length > 0) {
+      if (r.code === '0' || r.code === 0 || r.msg === 'success') {
+        const rawContent = r.sms || r.yzm || '';
+        if (rawContent) {
+          const lowerContent = rawContent.toLowerCase();
+          const isErrorMsg = lowerContent.includes('没有获取该号码') ||
+            lowerContent.includes('无法读取短信') ||
+            lowerContent.includes('未获取') ||
+            lowerContent.includes('没有权限') ||
+            lowerContent.includes('不存在');
+
+          if (isErrorMsg) {
+            stopPoll();
+            return;
+          }
+
           stopPoll();
-          const smsText = list[0].sms || list[0].content || JSON.stringify(list[0]);
-          const codeMatch = smsText.match(/\d{4,6}/);
-          const vcode = codeMatch ? codeMatch[0] : null;
+          const codeMatch = rawContent.match(/\b(\d{4,8})\b/);
+          const vcode = codeMatch ? codeMatch[1] : null;
 
           setSmsHistory(prev => {
-            const isDup = prev.some(s => s.targetPhone === phone && s.content === smsText);
+            const isDup = prev.some(s => s.targetPhone === phone && s.content === rawContent);
             if (isDup) return prev;
             return [{
               id: Date.now(),
               time: new Date().toLocaleTimeString(),
-              content: smsText,
+              content: rawContent,
               code: vcode,
               targetPhone: phone
             }, ...prev];
           });
-          notify('收到新短信！可以点击验证码复制', 'success');
+          notify('收到新短信！', 'success');
         }
       } else if (r.msg && (r.msg.includes('没有获取该号码') || r.msg.includes('未获取'))) {
         stopPoll();
