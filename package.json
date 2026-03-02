@@ -1,7 +1,8 @@
 {
-  "name": "temp-react-app",
+  "name": "google-email-sms-assistant",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "基于豪猪网接口的谷歌邮箱免手机号验证注册接码助手 (React 版本)",
   "type": "module",
   "scripts": {
     "dev": "vite",

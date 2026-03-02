@@ -104,8 +104,8 @@ export default function App() {
   }, []);
 
   const initLogin = useCallback(async () => {
-    if (!apiUser || !apiPass || !apiCode) {
-      notify('未配置 API 信息，请点击左上角配置', 'error', false);
+    if (!apiUser || !apiPass) {
+      notify('未配置 API 账号或密码，请点击左上角配置', 'error', false);
       return;
     }
     notify('正在登录...');
@@ -430,12 +430,18 @@ export default function App() {
               <input type="password" value={tmpPass} onChange={e => setTmpPass(e.target.value)} placeholder="输入密码" />
             </div>
             <div className="input-group" style={{ marginBottom: 20 }}>
-              <label className="input-label">项目对接码</label>
-              <input type="text" value={tmpCode} onChange={e => setTmpCode(e.target.value)} placeholder="如 28209-xxxx" />
+              <label className="input-label">项目对接码（可选）</label>
+              <input type="text" value={tmpCode} onChange={e => setTmpCode(e.target.value)} placeholder="如 28209-xxxx，非必填" />
             </div>
             <div className="modal-actions">
               <button className="btn-flat" onClick={() => setShowSettings(false)}>取消</button>
-              <button className="btn-primary" onClick={saveSettings}>保存并重启</button>
+              <button className="btn-primary" onClick={() => {
+                if (!tmpUser.trim() || !tmpPass.trim()) {
+                  notify('账号名和密码不能为空', 'error');
+                  return;
+                }
+                saveSettings();
+              }}>保存并重启</button>
             </div>
           </div>
         </div>
