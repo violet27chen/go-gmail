@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { api } from './services/api';
-import { Settings, Copy, Trash2, Download, AlertCircle, CheckCircle, RefreshCw } from 'lucide-react';
 
 export default function App() {
   const [apiUser, setApiUser] = useLocalStorage('hz_api_user', '');
@@ -31,6 +30,7 @@ export default function App() {
   const [tmpCode, setTmpCode] = useState('');
 
   const pollTimerRef = useRef(null);
+  const apiCodeRef = useRef(apiCode);
 
   const notify = useCallback((msg, type = 'info', autoHide = true) => {
     setStatus({ show: true, msg, type });
@@ -57,7 +57,7 @@ export default function App() {
         stopPoll();
         return;
       }
-      const r = await api.getSms(token, apiCode, phone);
+      const r = await api.getSms(token, apiCodeRef.current, phone);
       if (r.code === '0' || r.code === 0 || r.msg === 'success') {
         const rawContent = r.sms || r.yzm || '';
         if (rawContent) {
@@ -94,7 +94,7 @@ export default function App() {
         stopPoll();
       }
     }, 4000);
-  }, [token, phone, apiCode, setSmsHistory, stopPoll, notify]);
+  }, [token, phone, setSmsHistory, stopPoll, notify]);
 
   const updateBalance = useCallback(async (currentToken) => {
     const r = await api.getUserInfo(currentToken);
@@ -126,18 +126,10 @@ export default function App() {
   }, [apiUser, apiPass, apiCode, phone, setToken, notify, updateBalance]);
 
   useEffect(() => {
-    // 紧急补丁：专门修正号码 19247214934 的对接码
-    setPinnedList(lst => {
-      let changed = false;
-      const next = [...lst];
-      const targetItem = next.find(p => p.phone === '19247214934');
-      if (targetItem && targetItem.apiCode !== '28209-UL0ASMBCCA') {
-        targetItem.apiCode = '28209-UL0ASMBCCA';
-        changed = true;
-      }
-      return changed ? next : lst;
-    });
+    apiCodeRef.current = apiCode;
+  }, [apiCode]);
 
+  useEffect(() => {
     initLogin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Run on mount
@@ -205,7 +197,7 @@ export default function App() {
         </div>
         {sms.code && (
           <div className="sms-code" onClick={() => copyToClipboard(sms.code)} title="点击复制验证码">
-            💬 {sms.code}
+            您的验证码是： {sms.code}
           </div>
         )}
         <div className="sms-text">{sms.content}</div>
@@ -484,17 +476,18 @@ export default function App() {
               <button className="btn-primary" onClick={() => {
                 const finalEmail = emailInput.trim();
                 if (!finalEmail) return alert('邮箱前缀不能为空');
+                const fullEmail = finalEmail.includes('@') ? finalEmail : finalEmail + '@gmail.com';
                 setPinnedList(prev => {
                   const next = [...prev];
                   const existIdx = next.findIndex(p => p.phone === modalTargetPhone);
                   if (existIdx >= 0) {
-                    next[existIdx].email = finalEmail;
+                    next[existIdx].email = fullEmail;
                   } else {
-                    next.unshift({ phone: modalTargetPhone, email: finalEmail, apiCode });
+                    next.unshift({ phone: modalTargetPhone, email: fullEmail, apiCode });
                   }
                   return next;
                 });
-                if (modalTargetPhone === phone) setPinnedEmail(finalEmail);
+                if (modalTargetPhone === phone) setPinnedEmail(fullEmail);
                 setShowPinModal(false);
                 notify('绑定已更新', 'success');
               }}>保存绑定</button>

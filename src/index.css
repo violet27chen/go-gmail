@@ -79,17 +79,6 @@ body {
     color: var(--accent);
 }
 
-.status-top {
-    font-size: 13px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-sec);
-    transition: all 0.3s ease;
-    opacity: 0;
-    transform: translateY(-5px);
-}
-
 .status-top.show {
     opacity: 1;
     transform: translateY(0);

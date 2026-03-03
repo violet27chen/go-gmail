@@ -10,6 +10,8 @@ old_version
 node_modules
 dist
 dist-ssr
+dist_test
+release
 *.local
 
 # Editor directories and files
