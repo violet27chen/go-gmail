@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoGmail - 谷歌邮箱接码助手</title>
+    <meta name="description" content="专为无法完成谷歌手机验证的个人用户设计的开源接码助手。本地运行，零数据上传，代码完全开源。">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav class="nav" id="nav">
+        <div class="wrap nav-row">
+            <a href="#" class="logo">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="7" fill="url(#lg)" />
+                    <path d="M8 14.5L12 18.5L20 10.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="lg" x1="0" y1="0" x2="28" y2="28">
+                            <stop stop-color="#F6851B" />
+                            <stop offset="1" stop-color="#F56040" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>GoGmail</span>
+            </a>
+            <div class="nav-mid">
+                <a href="#features">特性</a>
+                <a href="#security">安全</a>
+                <a href="#howto">使用流程</a>
+                <a href="https://github.com/violettoolssite/go-gmail" target="_blank">GitHub</a>
+            </div>
+            <a href="https://github.com/violettoolssite/go-gmail/releases/latest" class="nav-btn"
+                target="_blank">立即下载</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="wrap hero-inner">
+            <div class="hero-text">
+                <p class="hero-eyebrow">开源工具 / 本地运行 / 隐私优先</p>
+                <h1>帮助个人用户<br>完成谷歌账号注册</h1>
+                <p class="hero-sub">
+                    专为因网络环境限制而无法完成谷歌手机验证的个人用户设计。
+                    对接豪猪网短信平台，一键获取真实手机号并自动提取验证码。
+                </p>
+                <div class="hero-ctas">
+                    <a href="https://github.com/violettoolssite/go-gmail/releases/latest" class="btn-primary"
+                        target="_blank">
+                        <i data-lucide="download" class="icon"></i>
+                        下载 Windows 版
+                    </a>
+                    <a href="https://github.com/violettoolssite/go-gmail" class="btn-secondary" target="_blank">
+                        <i data-lucide="github" class="icon"></i>
+                        查看源代码
+                    </a>
+                </div>
+                <p class="hero-disclaimer">仅限个人注册使用，严禁批量注册及商业滥用</p>
+            </div>
+            <div class="hero-card">
+                <div class="hc-bar">
+                    <span class="hc-dot"></span><span class="hc-dot"></span><span class="hc-dot"></span>
+                    <span class="hc-title">谷歌邮箱接码助手</span>
+                </div>
+                <div class="hc-body">
+                    <div class="hc-row"><span>当前号码</span><code>192****4934</code></div>
+                    <div class="hc-row"><span>绑定邮箱</span><code>example@gmail.com</code></div>
+                    <div class="hc-sep"></div>
+                    <div class="hc-code-wrap">
+                        <p class="hc-code-label">收到验证码</p>
+                        <p class="hc-code">G-482916</p>
+                    </div>
+                    <button class="hc-btn">点击复制验证码</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Metrics -->
+    <section class="metrics">
+        <div class="wrap metrics-row">
+            <div class="metric"><strong>3.3 元</strong><span>每次接码费用</span></div>
+            <div class="metric"><strong>100%</strong><span>代码开源可审计</span></div>
+            <div class="metric"><strong>0</strong><span>云端数据存储</span></div>
+            <div class="metric"><strong>5~30 秒</strong><span>验证码到达</span></div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="wrap">
+            <div class="sec-label">核心特性</div>
+            <h2 class="sec-title">简洁、高效、为个人用户而生</h2>
+            <p class="sec-desc">不做复杂的自动化系统，只做一件事 — 帮你接收一条谷歌验证码。</p>
+            <div class="grid-3">
+                <div class="card" data-anim>
+                    <div class="card-icon orange"><i data-lucide="smartphone" class="icon-lg"></i></div>
+                    <h3>一键获取号码</h3>
+                    <p>点击按钮即可从高级通道获取真实国内手机号，自动轮询并提取谷歌验证码，无需手动操作接码平台。</p>
+                </div>
+                <div class="card" data-anim>
+                    <div class="card-icon blue"><i data-lucide="hard-drive" class="icon-lg"></i></div>
+                    <h3>完全本地运行</h3>
+                    <p>API 凭证、历史号码、短信记录全部存储在你的设备上，无云端服务器、无中间代理。</p>
+                </div>
+                <div class="card" data-anim>
+                    <div class="card-icon green"><i data-lucide="link" class="icon-lg"></i></div>
+                    <h3>智能邮箱绑定</h3>
+                    <p>获取号码时自动关联 Gmail 前缀并补全 @gmail.com，支持修改、回溯和一键导出备份。</p>
+                </div>
+                <div class="card" data-anim>
+                    <div class="card-icon purple"><i data-lucide="signal" class="icon-lg"></i></div>
+                    <h3>高成功率通道</h3>
+                    <p>默认对接 3.3 元/次的高级线路，经大量测试验证成功率最高、最稳定，避免浪费在低价死号上。</p>
+                </div>
+                <div class="card" data-anim>
+                    <div class="card-icon teal"><i data-lucide="eye" class="icon-lg"></i></div>
+                    <h3>开源透明</h3>
+                    <p>源代码 100% 公开在 GitHub 上，无后门、无遥测、无隐藏行为，任何人可审查。</p>
+                </div>
+                <div class="card" data-anim>
+                    <div class="card-icon red"><i data-lucide="monitor" class="icon-lg"></i></div>
+                    <h3>原生桌面应用</h3>
+                    <p>可构建为 Windows 原生 .exe 独立程序，无需浏览器和命令行，双击即用。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security -->
+    <section class="section section-dark" id="security">
+        <div class="wrap">
+            <div class="sec-label">隐私与安全</div>
+            <h2 class="sec-title">你的数据，从不离开你的设备</h2>
+            <p class="sec-desc">隐私保护不是事后的配置开关，而是从架构层面的设计决策。</p>
+            <div class="grid-2">
+                <div class="card-big" data-anim>
+                    <div class="card-icon orange"><i data-lucide="shield-check" class="icon-lg"></i></div>
+                    <h3>零遥测设计</h3>
+                    <p>不含任何统计代码、埋点、崩溃上报或行为追踪。开发者无法也不会收集你的任何使用数据。这是架构层面的承诺，不是配置开关。</p>
+                </div>
+                <div class="card-big" data-anim>
+                    <div class="card-icon blue"><i data-lucide="globe" class="icon-lg"></i></div>
+                    <h3>网络请求最小化</h3>
+                    <p>唯一的外部请求是向豪猪网官方 API (api.haozhuma.com) 获取号码和短信。不经过任何中间代理或第三方数据转发服务器。</p>
+                </div>
+            </div>
+            <div class="grid-3" style="margin-top:16px">
+                <div class="card-sm" data-anim>
+                    <i data-lucide="database" class="icon-sm"></i>
+                    <h4>数据本地化</h4>
+                    <p>API 凭证、Token、号码记录全部存储在本地 localStorage 或 Electron 沙盒中。</p>
+                </div>
+                <div class="card-sm" data-anim>
+                    <i data-lucide="code-2" class="icon-sm"></i>
+                    <h4>源码可审计</h4>
+                    <p>100% 开源，在 GitHub 上可审查全部代码，验证所有隐私承诺。</p>
+                </div>
+                <div class="card-sm" data-anim>
+                    <i data-lucide="wifi-off" class="icon-sm"></i>
+                    <h4>无远程依赖</h4>
+                    <p>不依赖任何远程配置或云端存储。断网后仍可查看本地历史记录。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How To -->
+    <section class="section" id="howto">
+        <div class="wrap">
+            <div class="sec-label">使用流程</div>
+            <h2 class="sec-title">三步完成注册</h2>
+            <p class="sec-desc">从下载到完成谷歌账号验证，只需要几分钟。</p>
+            <div class="steps">
+                <div class="step" data-anim>
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <h3>下载并配置</h3>
+                        <p>从 GitHub Releases 下载 .exe 文件并双击运行。首次启动时填入你在豪猪网获取的 API 账号和密码。</p>
+                    </div>
+                    <div class="step-icon"><i data-lucide="download" class="icon-lg"></i></div>
+                </div>
+                <div class="step" data-anim>
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <h3>获取手机号</h3>
+                        <p>点击「获取新号码」，系统实时返回一个国内手机号。将号码填入谷歌注册页面进行手机验证。</p>
+                    </div>
+                    <div class="step-icon"><i data-lucide="phone" class="icon-lg"></i></div>
+                </div>
+                <div class="step" data-anim>
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <h3>接收验证码</h3>
+                        <p>等待 5-30 秒，验证码自动出现。点击即可复制，粘贴到谷歌注册页面完成验证。</p>
+                    </div>
+                    <div class="step-icon"><i data-lucide="check-circle" class="icon-lg"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="section section-warn" id="disclaimer">
+        <div class="wrap">
+            <div class="warn-banner">
+                <div class="warn-head">
+                    <i data-lucide="alert-triangle" class="icon-lg"></i>
+                    <h2>使用声明与法律责任</h2>
+                </div>
+                <div class="warn-cols">
+                    <div>
+                        <h4><i data-lucide="user" class="icon-xs"></i> 适用对象</h4>
+                        <p>本工具仅面向因网络环境限制而无法正常完成谷歌账号手机验证的个人用户，帮助其完成合法的个人账号注册。</p>
+                    </div>
+                    <div>
+                        <h4><i data-lucide="x-circle" class="icon-xs"></i> 明确禁止</h4>
+                        <ul>
+                            <li>批量、自动化或程序化注册</li>
+                            <li>将账号用于垃圾邮件、欺诈或攻击</li>
+                            <li>转卖或批量出售注册账号</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4><i data-lucide="file-text" class="icon-xs"></i> 免责声明</h4>
+                        <p>开发者不对因违反以上规定或谷歌服务条款所导致的账号封禁、财产损失或法律责任承担任何责任。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-cta">
+        <div class="wrap cta-inner">
+            <h2>准备好了吗？</h2>
+            <p>下载工具，几分钟内完成你的谷歌账号注册。</p>
+            <div class="hero-ctas">
+                <a href="https://github.com/violettoolssite/go-gmail/releases/latest" class="btn-primary"
+                    target="_blank">
+                    <i data-lucide="download" class="icon"></i> 下载最新版
+                </a>
+                <a href="https://github.com/violettoolssite/go-gmail" class="btn-secondary" target="_blank">
+                    <i data-lucide="github" class="icon"></i> GitHub 仓库
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer-row">
+            <span class="footer-brand">GoGmail 接码助手</span>
+            <span class="footer-copy">开源项目 / MIT License</span>
+            <div class="footer-links">
+                <a href="https://github.com/violettoolssite/go-gmail" target="_blank">GitHub</a>
+                <a href="https://github.com/violettoolssite/go-gmail/releases" target="_blank">Releases</a>
+                <a href="https://github.com/violettoolssite/go-gmail/issues" target="_blank">Issues</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
