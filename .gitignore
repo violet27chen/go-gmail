@@ -12,6 +12,8 @@ dist
 dist-ssr
 dist_test
 release
+promo-video
+FFmpeg
 *.local
 
 # Editor directories and files
