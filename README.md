@@ -34,7 +34,7 @@
 > **为什么选择 3.3元的单价？**
 > 平台上可能存在几毛钱甚至更便宜的线路，但经过测试，**3.3元/次的高级线路收码成功率最高、最稳定**。为了不浪费时间在低价死号上反复重试，本工具已默认对接了最稳定的高级通道。
 
-[点击前往充值中心进行充值 (h5.haozhuma.com)](https://h5.haozhuma.com/index.php)
+[点击注册豪猪网账号](https://h5.haozhuma.com/reg.html?action=violet27chen) | [点击前往充值中心进行充值 (h5.haozhuma.com)](https://h5.haozhuma.com/index.php)
 
 ![充值进行接码](public/充值进行接码.png)
 
