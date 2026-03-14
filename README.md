@@ -167,3 +167,44 @@ npm run electron:build:win
 > 1. 直接点击页面的**申诉**按钮。
 > 2. 在申诉理由里随便写几句话（例如："正常个人注册使用，请查明解封"）。
 > 3. 通常在 **一天之内** 就能顺利解封。解封后的账号只要**保持节点环境固定不变**，就可以一直稳定使用了。
+
+---
+
+## 7. 推荐虚拟卡平台
+
+注册谷歌账号后，如果你需要一张海外虚拟信用卡来订阅 Google Play、YouTube Premium 等服务，推荐使用 **Roogoo**：
+
+🎁 [**点击注册 Roogoo 享免费开卡 + 7天0费率试用**](https://wap.roogoo.money/register?inviteCode=zd9kgv)
+
+![Roogoo虚拟卡平台](public/roogoo.png)
+
+> **费用说明**：
+> - 💳 **开卡费用 5 USDT**，首次使用需存入 **10 USDT** 即可激活
+> - 🪙 **支持加密货币支付** — 可使用 USDT 等主流加密货币充值，方便快捷
+>
+> **专属福利**：通过本链接注册即可享受：
+> - ✅ **7天0费率试用** — 充分体验再决定
+> - ✅ **可升级终身0费率** — 卡片升级后永久免手续费
+> - ✅ **余额赚币收益** — 闲置余额也能产生收益
+> - ✅ **消费挖矿** — 每笔消费获得额外奖励
+> - ✅ **邀请返佣** — 邀请好友注册享丰厚佣金
+
+### 加密货币购买渠道
+
+Roogoo 虚拟卡需要使用 USDT 充值，如果你还没有加密货币，可以通过以下平台购买：
+
+| 平台 | 注册链接 | 新人福利 |
+| --- | --- | --- |
+| **币安 Binance** | 🔗 [点击注册](https://www.bsmkweb.cc/referral/earn-together/refer2earn-usdc/claim?hl=zh-CN&ref=GRO_28502_NJ0AX&utm_source=default) | 全球最大交易所 |
+| **欧易 OKX** | 🔗 [点击注册](https://www.bvhgkzmywxf.com/join/50645266) | 限时活动，注册立享新人专属 **10,000+ USDT** 礼包 |
+| **Gate.io** | 🔗 [点击注册](https://www.gateport.business/zh/referral/registry?ref=VQCRBF5DBQ&ref_type=103&page=earnVoucher&utm_cmp=PEYEQdSb) | 注册领取新人奖励 |
+
+> [!CAUTION]
+> ## ⚠️ 重要安全警告
+>
+> **强烈建议在以上平台只进行充值（买入），不要进行提现操作！**
+>
+> 在国内环境下，加密货币的提现（卖出变现）可能涉及复杂的合规与法律风险，严重情况下**可能导致银行卡冻结甚至刑事责任**。
+>
+> 建议仅将交易所作为 **购买 USDT → 充值到 Roogoo 虚拟卡** 的中转工具，不要参与任何提现、OTC 交易或场外变现行为。
+
